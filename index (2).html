@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StartHire - Portal Rekrutmen & Screening Startup</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="h-full text-slate-800 antialiased flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                        <i class="fa-solid fa-rocket text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight text-slate-900">Start<span class="text-indigo-600">Hire</span></span>
+                        <p class="text-[10px] text-slate-400 font-medium tracking-widest uppercase">Talent Acquisition Platform</p>
+                    </div>
+                </div>
+
+                <!-- Info Header / Current Session Status -->
+                <div class="flex items-center space-x-4">
+                    <div id="session-badge" class="hidden sm:flex items-center space-x-2 bg-slate-100 text-slate-600 px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-slate-400" id="badge-dot"></span>
+                        <span id="badge-text">Belum Masuk</span>
+                    </div>
+                    <button id="logout-btn" onclick="logout()" class="hidden bg-rose-50 hover:bg-rose-100 text-rose-600 px-4 py-2 rounded-xl text-xs font-bold transition duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Dynamic Container -->
+    <main class="flex-grow flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8">
+        <div class="w-full max-w-7xl">
+            
+            <!-- SCREEN 1: LOGIN MULTI-OPSI -->
+            <div id="screen-login" class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+                <!-- Left side: Illustration or Info -->
+                <div class="space-y-6 hidden md:block pr-8">
+                    <div class="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-xs font-semibold">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-600"></span>
+                        </span>
+                        <span>Sistem Screening Otomatis Aktif</span>
+                    </div>
+                    <h1 class="text-4xl font-extrabold text-slate-900 leading-tight">
+                        Temukan Karir Impian Anda di <span class="text-indigo-600">Startup Digital</span> Terdepan
+                    </h1>
+                    <p class="text-slate-600 leading-relaxed">
+                        Proses pendaftaran cepat, transparan, dan terukur. Masuk menggunakan akun Anda dan unggah berkas terbaik hari ini.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                            <h3 class="text-2xl font-bold text-indigo-600">100%</h3>
+                            <p class="text-xs text-slate-500 font-medium">Screening Berbasis Kriteria</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                            <h3 class="text-2xl font-bold text-emerald-600">Eksport</h3>
+                            <p class="text-xs text-slate-500 font-medium">Format Excel Siap Pakai</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side: Two-Option Login Box -->
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                    <!-- Login Switch Tabs -->
+                    <div class="flex border-b border-slate-100">
+                        <button id="tab-user" onclick="switchLoginTab('user')" class="w-1/2 py-4 text-center font-bold text-sm border-b-2 border-indigo-600 text-indigo-600 flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-user-tie"></i> Pelamar Kerja
+                        </button>
+                        <button id="tab-admin" onclick="switchLoginTab('admin')" class="w-1/2 py-4 text-center font-bold text-sm border-b-2 border-transparent text-slate-400 hover:text-slate-600 flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-user-shield"></i> Portal Admin HRD
+                        </button>
+                    </div>
+
+                    <div class="p-8">
+                        <!-- USER LOGIN FORM -->
+                        <form id="form-login-user" onsubmit="handleUserLogin(event)" class="space-y-5">
+                            <div class="text-center md:text-left mb-6">
+                                <h2 class="text-2xl font-bold text-slate-900">Masuk sebagai Pelamar</h2>
+                                <p class="text-sm text-slate-500 mt-1">Gunakan alamat email pribadi aktif Anda.</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Email Pribadi</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </span>
+                                    <input type="email" id="user-email" required placeholder="nama@emailpribadi.com" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-sm" />
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1.5"><i class="fa-solid fa-circle-info"></i> Contoh: Yahoo, Gmail, Outlook, atau alamat pribadi lainnya.</p>
+                            </div>
+
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-indigo-100 transition duration-200 text-sm flex items-center justify-center gap-2">
+                                Masuk Portal Pelamar <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </form>
+
+                        <!-- ADMIN LOGIN FORM -->
+                        <form id="form-login-admin" onsubmit="handleAdminLogin(event)" class="space-y-5 hidden">
+                            <div class="text-center md:text-left mb-6">
+                                <h2 class="text-2xl font-bold text-slate-900">Masuk Portal Admin</h2>
+                                <p class="text-sm text-slate-500 mt-1">Gunakan email corporate & password perusahaan.</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Email Perusahaan</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-regular fa-building"></i>
+                                    </span>
+                                    <input type="email" id="admin-email" required placeholder="hrd@startup.com" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-sm" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Password</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </span>
+                                    <input type="password" id="admin-password" required placeholder="••••••••" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all text-sm" />
+                                </div>
+                                <p class="text-[11px] text-indigo-500 mt-1.5 font-medium"><i class="fa-solid fa-key"></i> Demo login: hrd@startup.com & admin123</p>
+                            </div>
+
+                            <button type="submit" class="w-full bg-slate-900 hover:bg-black text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-slate-300 transition duration-200 text-sm flex items-center justify-center gap-2">
+                                Autentikasi HRD <i class="fa-solid fa-shield-halved text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN 2: PELAMAR (FORM PENDAFTARAN) -->
+            <div id="screen-pelamar" class="hidden max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                    <div class="bg-gradient-to-r from-indigo-600 to-violet-700 p-8 text-white relative">
+                        <div class="absolute right-6 top-6 opacity-10 text-9xl pointer-events-none">
+                            <i class="fa-solid fa-file-pen"></i>
+                        </div>
+                        <h2 class="text-3xl font-extrabold">Formulir Pendaftaran</h2>
+                        <p class="text-indigo-100 text-sm mt-1">Harap isi seluruh data dengan jujur untuk proses verifikasi rekrutmen otomatis.</p>
+                    </div>
+
+                    <form id="form-data-pelamar" onsubmit="submitFormPelamar(event)" class="p-8 space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Nama Lengkap -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Nama Lengkap</label>
+                                <input type="text" id="p-nama" required placeholder="Masukkan nama lengkap Anda" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white text-sm" />
+                            </div>
+
+                            <!-- Email Pribadi (ReadOnly) -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Email Pribadi</label>
+                                <input type="email" id="p-email" readonly class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-500 rounded-xl font-medium text-sm cursor-not-allowed" />
+                            </div>
+
+                            <!-- Usia -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Usia (Tahun)</label>
+                                <input type="number" id="p-usia" min="15" max="70" required placeholder="Contoh: 23" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white text-sm" />
+                            </div>
+
+                            <!-- Pengalaman Kerja -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Pengalaman Kerja (Tahun)</label>
+                                <input type="number" id="p-pengalaman" min="0" max="40" required placeholder="Tulis 0 jika Fresh Graduate" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white text-sm" />
+                            </div>
+
+                            <!-- Domisili -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Domisili Saat Ini</label>
+                                <input type="text" id="p-domisili" required placeholder="Contoh: Jakarta Selatan" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white text-sm" />
+                            </div>
+
+                            <!-- Riwayat Pendidikan -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Pendidikan Terakhir</label>
+                                <select id="p-pendidikan" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white text-sm">
+                                    <option value="" disabled selected>Pilih jenjang pendidikan</option>
+                                    <option value="SMA/SMK">SMA/SMK/Sederajat</option>
+                                    <option value="D3">Diploma (D3)</option>
+                                    <option value="S1">Sarjana (S1 / D4)</option>
+                                    <option value="S2">Magister (S2)</option>
+                                    <option value="S3">Doktor (S3)</option>
+                                </select>
+                            </div>
+
+                            <!-- Posisi yang Dilamar -->
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Posisi Yang Dilamar</label>
+                                <select id="p-posisi" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white text-sm">
+                                    <option value="" disabled selected>Pilih posisi startup yang ingin dicoba</option>
+                                    <option value="Frontend Developer">Frontend Developer (React / Vue)</option>
+                                    <option value="Backend Developer">Backend Developer (Go / Node.js)</option>
+                                    <option value="UI/UX Designer">UI/UX Designer</option>
+                                    <option value="Product Manager">Product Manager</option>
+                                    <option value="Data Analyst">Data Analyst</option>
+                                </select>
+                            </div>
+
+                            <!-- Upload CV File Manager PDF ONLY -->
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Lampiran CV (Dokumen PDF)</label>
+                                <div class="border-2 border-dashed border-slate-200 hover:border-indigo-400 bg-slate-50 rounded-2xl p-6 transition duration-200 text-center cursor-pointer relative" onclick="triggerFileInput()">
+                                    <input type="file" id="p-cv" accept=".pdf" required onchange="handleFileSelected(event)" class="hidden" />
+                                    <div id="cv-upload-placeholder" class="space-y-2">
+                                        <i class="fa-regular fa-file-pdf text-4xl text-slate-400"></i>
+                                        <p class="text-sm font-semibold text-slate-700">Pilih atau Seret CV Anda Kesini</p>
+                                        <p class="text-xs text-slate-400">Hanya diperbolehkan format file PDF (Maksimal 5MB)</p>
+                                    </div>
+                                    <div id="cv-upload-active" class="hidden space-y-2">
+                                        <i class="fa-solid fa-circle-check text-4xl text-emerald-500"></i>
+                                        <p class="text-sm font-bold text-emerald-700" id="cv-filename">namafile.pdf</p>
+                                        <button type="button" onclick="resetFileSelection(event)" class="text-xs text-rose-500 hover:text-rose-700 underline font-medium">Ganti file PDF</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-4 border-t border-slate-100 flex justify-end">
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-8 rounded-xl shadow-lg shadow-indigo-100 transition duration-200 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim Lamaran Pekerjaan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SCREEN 3: PELAMAR SUBMITTED (CONFIRMATION VIEW) -->
+            <div id="screen-pelamar-success" class="hidden max-w-lg mx-auto">
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden text-center p-8 space-y-6">
+                    <div class="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto text-3xl animate-bounce">
+                        <i class="fa-solid fa-envelope-circle-check"></i>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <h2 class="text-2xl font-extrabold text-slate-900">Berkas Berhasil Terkirim!</h2>
+                        <p class="text-sm text-slate-500 leading-relaxed px-4">
+                            Data Anda sudah aman tersimpan dalam database kami. Tim HRD akan memproses kelayakan lamaran berdasarkan sistem kriteria rekrutmen.
+                        </p>
+                    </div>
+
+                    <!-- Submitted Data Preview -->
+                    <div class="bg-slate-50 rounded-2xl p-4 text-left text-xs space-y-2 border border-slate-100">
+                        <p class="text-slate-400 font-bold border-b border-slate-200 pb-1.5 uppercase tracking-wide">Ringkasan Berkas</p>
+                        <div class="flex justify-between"><span class="text-slate-500">Pelamar:</span> <span class="font-bold text-slate-800" id="preview-nama">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Pendidikan:</span> <span class="font-semibold text-slate-800" id="preview-pendidikan">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Posisi:</span> <span class="font-semibold text-indigo-600" id="preview-posisi">-</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Status Database:</span> <span class="font-semibold text-emerald-600 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-emerald-500 rounded-full inline-block animate-pulse"></span> Terkirim ke Admin</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <button onclick="resubmitApplication()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl text-sm transition duration-200 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left text-xs"></i> Kirim Ulang
+                        </button>
+                        <button onclick="logout()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition duration-200 flex items-center justify-center gap-2 shadow-lg shadow-indigo-100">
+                            <i class="fa-solid fa-right-from-bracket text-xs"></i> Keluar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN 4: PORTAL ADMIN -->
+            <div id="screen-admin" class="hidden space-y-6">
+                <!-- Banner Stat Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Total Pelamar</p>
+                            <h3 class="text-2xl font-extrabold text-slate-900" id="stat-total">0</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-square-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Lolos Kriteria</p>
+                            <h3 class="text-2xl font-extrabold text-emerald-600" id="stat-passed">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Gagal Kriteria</p>
+                            <h3 class="text-2xl font-extrabold text-rose-600" id="stat-failed">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Disetujui HRD</p>
+                            <h3 class="text-2xl font-extrabold text-amber-600" id="stat-approved">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Main Layout Grid -->
+                <div class="grid lg:grid-cols-3 gap-6 items-start">
+                    
+                    <!-- Sidebar: Filter & Kriteria Screening -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <!-- Panel Kriteria Otomatis -->
+                        <div class="bg-white rounded-3xl border border-slate-100 shadow-lg p-6 space-y-5">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-filter text-indigo-600"></i> Kriteria Screening
+                                </h3>
+                                <button onclick="resetKriteria()" class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1">
+                                    <i class="fa-solid fa-rotate"></i> Reset
+                                </button>
+                            </div>
+
+                            <div class="space-y-4">
+                                <!-- Usia Range -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Rentang Usia</label>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="relative">
+                                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-xs font-semibold text-slate-400">Min:</span>
+                                            <input type="number" id="screen-min-age" value="18" min="15" max="70" oninput="runScreening()" class="w-full pl-10 pr-2 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+                                        </div>
+                                        <div class="relative">
+                                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-xs font-semibold text-slate-400">Max:</span>
+                                            <input type="number" id="screen-max-age" value="35" min="15" max="70" oninput="runScreening()" class="w-full pl-11 pr-2 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Pengalaman Kerja -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Minimal Pengalaman Kerja</label>
+                                    <div class="relative">
+                                        <input type="number" id="screen-min-exp" value="1" min="0" max="40" oninput="runScreening()" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+                                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-xs text-slate-400 font-bold">Tahun</span>
+                                    </div>
+                                </div>
+
+                                <!-- Pendidikan Terakhir -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Minimal Pendidikan Terakhir</label>
+                                    <select id="screen-min-edu" onchange="runScreening()" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                                        <option value="SMA/SMK">SMA/SMK</option>
+                                        <option value="D3" selected>Diploma (D3)</option>
+                                        <option value="S1">Sarjana (S1 / D4)</option>
+                                        <option value="S2">Magister (S2)</option>
+                                        <option value="S3">Doktor (S3)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Posisi yang dicari -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Posisi Yang Dicari</label>
+                                    <select id="screen-position" onchange="runScreening()" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                                        <option value="ALL">Semua Posisi</option>
+                                        <option value="Frontend Developer">Frontend Developer</option>
+                                        <option value="Backend Developer">Backend Developer</option>
+                                        <option value="UI/UX Designer">UI/UX Designer</option>
+                                        <option value="Product Manager">Product Manager</option>
+                                        <option value="Data Analyst">Data Analyst</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 text-xs text-indigo-700 leading-relaxed">
+                                <p class="font-bold mb-1"><i class="fa-solid fa-gears animate-spin-slow"></i> Info Screening Otomatis</p>
+                                <p>Sistem secara langsung membandingkan data kualifikasi kandidat dengan kriteria di atas secara <i>real-time</i>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Section: List of Applicants -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="bg-white rounded-3xl border border-slate-100 shadow-lg overflow-hidden">
+                            <!-- Table Header / Controls -->
+                            <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-lg">Daftar Pelamar Masuk</h3>
+                                    <p class="text-xs text-slate-400">Kelola persetujuan lamaran dan ekspor berkas ke Excel.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="exportToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center gap-2 transition shadow-lg shadow-emerald-100">
+                                        <i class="fa-solid fa-file-excel text-sm"></i> Ekspor data disetujui (.csv)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Desktop View Table -->
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-wider">
+                                            <th class="py-3 px-6">Pelamar</th>
+                                            <th class="py-3 px-6">Posisi / Pendidikan</th>
+                                            <th class="py-3 px-6">Hasil Screening</th>
+                                            <th class="py-3 px-6">Aksi Persetujuan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="applicant-rows" class="divide-y divide-slate-100 text-sm">
+                                        <!-- Rows injected by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div id="table-empty-state" class="hidden py-16 px-4 text-center space-y-3">
+                                <div class="w-16 h-16 bg-slate-50 text-slate-300 rounded-full flex items-center justify-center mx-auto text-2xl">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-700">Belum ada pelamar</h4>
+                                <p class="text-xs text-slate-400 max-w-xs mx-auto">Silakan daftarkan pelamar baru melalui modul pendaftaran untuk melihat data disini.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Custom Toast Notification System -->
+    <div class="fixed bottom-6 right-6 z-50 space-y-3 max-w-sm w-full" id="toast-container"></div>
+
+    <!-- Sticky Footer -->
+    <footer class="bg-white border-t border-slate-100 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+            <p>&copy; 2026 <strong>StartHire Corp</strong>. Dilindungi Undang-Undang.</p>
+            <div class="flex items-center space-x-6 font-semibold">
+                <a href="#" class="hover:text-indigo-600 transition">Kebijakan Privasi</a>
+                <a href="#" class="hover:text-indigo-600 transition">Syarat Penggunaan</a>
+                <span class="text-slate-200">|</span>
+                <span class="text-slate-500"><i class="fa-solid fa-shield text-indigo-500"></i> Mode Keamanan: Edge HTML Standar</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core App Logic -->
+    <script>
+        // In-Memory Database (Initial Dummy data included to showcase sorting and automatic screening easily)
+        let applicants = [
+            {
+                id: 1,
+                name: "Rian Hidayat",
+                email: "rianhidayat@outlook.com",
+                age: 26,
+                experience: 3,
+                domicile: "Bandung",
+                education: "S1",
+                position: "Frontend Developer",
+                cvName: "Rian_Hidayat_CV_Frontend.pdf",
+                approved: false
+            },
+            {
+                id: 2,
+                name: "Amelia Putri",
+                email: "amelia.put@gmail.com",
+                age: 22,
+                experience: 1,
+                domicile: "Jakarta Pusat",
+                education: "D3",
+                position: "UI/UX Designer",
+                cvName: "Amelia_Putri_UIUX_Resume.pdf",
+                approved: false
+            },
+            {
+                id: 3,
+                name: "Budi Prakoso",
+                email: "budiprakoso@yahoo.com",
+                age: 32,
+                experience: 7,
+                domicile: "Depok",
+                education: "S2",
+                position: "Backend Developer",
+                cvName: "Budi_P_Backend_Lead.pdf",
+                approved: false
+            },
+            {
+                id: 4,
+                name: "Siti Rahma",
+                email: "sitirahma@live.com",
+                age: 19,
+                experience: 0,
+                domicile: "Tangerang",
+                education: "SMA/SMK",
+                position: "Product Manager",
+                cvName: "Siti_Rahma_Highschool_CV.pdf",
+                approved: false
+            },
+            {
+                id: 5,
+                name: "Kevin Sanjaya",
+                email: "kevinsan@gmail.com",
+                age: 29,
+                experience: 4,
+                domicile: "Surabaya",
+                education: "S1",
+                position: "Data Analyst",
+                cvName: "Kevin_Sanjaya_DataAnalyst.pdf",
+                approved: true // Pre-approved for instant export demo
+            }
+        ];
+
+        // State Manager
+        let currentRole = null; // 'user' or 'admin'
+        let currentUserEmail = null;
+        let selectedFile = null;
+
+        // Custom Toast system
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `flex items-center gap-3 p-4 bg-white border-l-4 rounded-xl shadow-lg transition-all transform translate-y-2 opacity-0 duration-300 ${
+                type === 'success' ? 'border-emerald-500' : type === 'error' ? 'border-rose-500' : 'border-amber-500'
+            }`;
+            
+            const icon = type === 'success' ? '<i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>' : 
+                         type === 'error' ? '<i class="fa-solid fa-triangle-exclamation text-rose-500 text-lg"></i>' :
+                                            '<i class="fa-solid fa-circle-info text-amber-500 text-lg"></i>';
+            
+            toast.innerHTML = `
+                <div class="flex-shrink-0">${icon}</div>
+                <div class="flex-grow text-xs font-semibold text-slate-700">${message}</div>
+                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-sm"></i></button>
+            `;
+            container.appendChild(toast);
+            
+            // Animate In
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Auto Remove after 4 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // View Router Switching Utility
+        function switchScreen(screenId) {
+            // Hide all screens
+            document.getElementById('screen-login').classList.add('hidden');
+            document.getElementById('screen-pelamar').classList.add('hidden');
+            document.getElementById('screen-pelamar-success').classList.add('hidden');
+            document.getElementById('screen-admin').classList.add('hidden');
+
+            // Show active screen
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        // Tab Switching inside Login Form
+        function switchLoginTab(role) {
+            const tabUser = document.getElementById('tab-user');
+            const tabAdmin = document.getElementById('tab-admin');
+            const formUser = document.getElementById('form-login-user');
+            const formAdmin = document.getElementById('form-login-admin');
+
+            if (role === 'user') {
+                tabUser.className = "w-1/2 py-4 text-center font-bold text-sm border-b-2 border-indigo-600 text-indigo-600 flex items-center justify-center gap-2 transition-all";
+                tabAdmin.className = "w-1/2 py-4 text-center font-bold text-sm border-b-2 border-transparent text-slate-400 hover:text-slate-600 flex items-center justify-center gap-2 transition-all";
+                formUser.classList.remove('hidden');
+                formAdmin.classList.add('hidden');
+            } else {
+                tabUser.className = "w-1/2 py-4 text-center font-bold text-sm border-b-2 border-transparent text-slate-400 hover:text-slate-600 flex items-center justify-center gap-2 transition-all";
+                tabAdmin.className = "w-1/2 py-4 text-center font-bold text-sm border-b-2 border-slate-900 text-slate-900 flex items-center justify-center gap-2 transition-all";
+                formUser.classList.add('hidden');
+                formAdmin.classList.remove('hidden');
+            }
+        }
+
+        // Action: User Login
+        function handleUserLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('user-email').value.trim();
+            if(!email) return;
+
+            currentRole = 'user';
+            currentUserEmail = email;
+
+            // Update Global Header state
+            document.getElementById('session-badge').classList.remove('hidden');
+            document.getElementById('badge-dot').className = "w-2 h-2 rounded-full bg-indigo-500 animate-pulse";
+            document.getElementById('badge-text').innerText = `Pelamar: ${email}`;
+            document.getElementById('logout-btn').classList.remove('hidden');
+
+            // Pre-fill email in User Application form
+            document.getElementById('p-email').value = email;
+
+            // Check if this user email has already submitted an application
+            const existingApplicant = applicants.find(app => app.email.toLowerCase() === email.toLowerCase());
+            if (existingApplicant) {
+                // If already submitted, direct user to confirmation page
+                showPreviewConfirmation(existingApplicant);
+                switchScreen('screen-pelamar-success');
+                showToast("Selamat datang kembali! Data lamaran Anda terdeteksi di sistem.", "info");
+            } else {
+                // Open empty registration form
+                resetFormPelamar();
+                switchScreen('screen-pelamar');
+                showToast("Berhasil Masuk. Harap isi seluruh kualifikasi diri Anda.", "success");
+            }
+        }
+
+        // Action: Admin Login
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+
+            // Standard Admin Credentials (for demo)
+            if (email === 'hrd@startup.com' && password === 'admin123') {
+                currentRole = 'admin';
+                
+                // Update Global Header
+                document.getElementById('session-badge').classList.remove('hidden');
+                document.getElementById('badge-dot').className = "w-2 h-2 rounded-full bg-emerald-500";
+                document.getElementById('badge-text').innerText = "Administrator HRD";
+                document.getElementById('logout-btn').classList.remove('hidden');
+
+                showToast("Autentikasi HRD Berhasil. Membuka Dashboard Screening.", "success");
+                
+                // Refresh views in Admin Panel
+                runScreening();
+                switchScreen('screen-admin');
+            } else {
+                showToast("Gagal masuk. Periksa email @startup.com & password Anda.", "error");
+            }
+        }
+
+        // Logout Session Manager
+        function logout() {
+            currentRole = null;
+            currentUserEmail = null;
+            selectedFile = null;
+
+            // Reset headers
+            document.getElementById('session-badge').classList.add('hidden');
+            document.getElementById('logout-btn').classList.add('hidden');
+
+            // Clear login inputs
+            document.getElementById('user-email').value = "";
+            document.getElementById('admin-email').value = "";
+            document.getElementById('admin-password').value = "";
+
+            switchScreen('screen-login');
+            showToast("Sesi berhasil diakhiri. Berhasil keluar.", "info");
+        }
+
+        // Custom File Manager Trigger
+        function triggerFileInput() {
+            document.getElementById('p-cv').click();
+        }
+
+        // File Selection Handlers for PDF validation
+        function handleFileSelected(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Constraint: Only PDF files allowed
+            if (file.type !== "application/pdf" && !file.name.endsWith('.pdf')) {
+                showToast("Pendaftaran Gagal: Hanya diperbolehkan berkas berformat PDF!", "error");
+                e.target.value = ""; // reset
+                return;
+            }
+
+            selectedFile = file;
+            document.getElementById('cv-upload-placeholder').classList.add('hidden');
+            document.getElementById('cv-upload-active').classList.remove('hidden');
+            document.getElementById('cv-filename').innerText = file.name;
+            showToast(`Berkas PDF "${file.name}" berhasil terlampir.`, "success");
+        }
+
+        function resetFileSelection(e) {
+            e.stopPropagation(); // prevent triggering parent element click
+            selectedFile = null;
+            document.getElementById('p-cv').value = "";
+            document.getElementById('cv-upload-placeholder').classList.remove('hidden');
+            document.getElementById('cv-upload-active').classList.add('hidden');
+        }
+
+        // Action: Submit Application Form
+        function submitFormPelamar(e) {
+            e.preventDefault();
+
+            // All field validation check
+            const name = document.getElementById('p-nama').value.trim();
+            const email = document.getElementById('p-email').value;
+            const age = parseInt(document.getElementById('p-usia').value);
+            const experience = parseInt(document.getElementById('p-pengalaman').value);
+            const domicile = document.getElementById('p-domisili').value.trim();
+            const education = document.getElementById('p-pendidikan').value;
+            const position = document.getElementById('p-posisi').value;
+
+            if (!name || !age || experience === undefined || !domicile || !education || !position || !selectedFile) {
+                showToast("Harap isi seluruh data form dan lampirkan file CV PDF Anda!", "error");
+                return;
+            }
+
+            // Create new applicant or update if existing (though state avoids duplicate user)
+            const applicantIndex = applicants.findIndex(app => app.email.toLowerCase() === email.toLowerCase());
+            
+            const newApplicantData = {
+                id: applicantIndex >= 0 ? applicants[applicantIndex].id : Date.now(),
+                name: name,
+                email: email,
+                age: age,
+                experience: experience,
+                domicile: domicile,
+                education: education,
+                position: position,
+                cvName: selectedFile.name,
+                approved: false // Initial status
+            };
+
+            if (applicantIndex >= 0) {
+                applicants[applicantIndex] = newApplicantData;
+            } else {
+                applicants.push(newApplicantData);
+            }
+
+            // Pre-render values to confirmation card
+            showPreviewConfirmation(newApplicantData);
+            
+            showToast("Lamaran Anda berhasil diajukan dan dikirim ke Admin!", "success");
+            switchScreen('screen-pelamar-success');
+        }
+
+        // Option: Send/Edit applications again
+        function resubmitApplication() {
+            // Restore file picker view state
+            selectedFile = null;
+            document.getElementById('p-cv').value = "";
+            document.getElementById('cv-upload-placeholder').classList.remove('hidden');
+            document.getElementById('cv-upload-active').classList.add('hidden');
+
+            switchScreen('screen-pelamar');
+            showToast("Silakan sesuaikan data berkas Anda untuk dikirim ulang.", "info");
+        }
+
+        // Populate summary elements
+        function showPreviewConfirmation(data) {
+            document.getElementById('preview-nama').innerText = data.name;
+            document.getElementById('preview-pendidikan').innerText = data.education;
+            document.getElementById('preview-posisi').innerText = data.position;
+        }
+
+        // Clear Form inputs
+        function resetFormPelamar() {
+            document.getElementById('p-nama').value = "";
+            document.getElementById('p-usia').value = "";
+            document.getElementById('p-pengalaman').value = "";
+            document.getElementById('p-domisili').value = "";
+            document.getElementById('p-pendidikan').value = "";
+            document.getElementById('p-posisi').value = "";
+            selectedFile = null;
+            document.getElementById('p-cv').value = "";
+            document.getElementById('cv-upload-placeholder').classList.remove('hidden');
+            document.getElementById('cv-upload-active').classList.add('hidden');
+        }
+
+        // Reset Filter/Criteria fields in Admin panel
+        function resetKriteria() {
+            document.getElementById('screen-min-age').value = "18";
+            document.getElementById('screen-max-age').value = "35";
+            document.getElementById('screen-min-exp').value = "1";
+            document.getElementById('screen-min-edu').value = "D3";
+            document.getElementById('screen-position').value = "ALL";
+            
+            showToast("Filter kriteria diatur kembali ke setelan default.", "info");
+            runScreening();
+        }
+
+        // Core Admin Feature: Real-time dynamic automatic screening
+        function runScreening() {
+            const minAge = parseInt(document.getElementById('screen-min-age').value) || 0;
+            const maxAge = parseInt(document.getElementById('screen-max-age').value) || 99;
+            const minExp = parseInt(document.getElementById('screen-min-exp').value) || 0;
+            const minEdu = document.getElementById('screen-min-edu').value;
+            const positionReq = document.getElementById('screen-position').value;
+
+            // Education priority values map
+            const eduPriority = { "SMA/SMK": 1, "D3": 2, "S1": 3, "S2": 4, "S3": 5 };
+            const requiredEduWeight = eduPriority[minEdu] || 0;
+
+            const tbody = document.getElementById('applicant-rows');
+            tbody.innerHTML = "";
+
+            let passedCount = 0;
+            let failedCount = 0;
+            let totalCount = applicants.length;
+            let approvedCount = 0;
+
+            // Helper to determine if an applicant passes
+            function evaluateApplicant(applicant) {
+                const ageMatch = applicant.age >= minAge && applicant.age <= maxAge;
+                const expMatch = applicant.experience >= minExp;
+                
+                const applicantEduWeight = eduPriority[applicant.education] || 0;
+                const eduMatch = applicantEduWeight >= requiredEduWeight;
+
+                const posMatch = positionReq === "ALL" || applicant.position === positionReq;
+
+                return {
+                    isPassed: ageMatch && expMatch && eduMatch && posMatch,
+                    criteria: { ageMatch, expMatch, eduMatch, posMatch }
+                };
+            }
+
+            // Loop applicants
+            applicants.forEach((applicant) => {
+                const evalResult = evaluateApplicant(applicant);
+                
+                if (evalResult.isPassed) {
+                    passedCount++;
+                } else {
+                    failedCount++;
+                }
+
+                if (applicant.approved) {
+                    approvedCount++;
+                }
+
+                // Render applicant item to Admin table
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition";
+                
+                // Render action controls dynamically based on approval state
+                let actionMarkup = '';
+                if (applicant.approved) {
+                    actionMarkup = `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                            <i class="fa-solid fa-circle-check"></i> Disetujui HRD
+                        </span>
+                        <button onclick="toggleApproval(${applicant.id})" class="text-xs text-rose-500 hover:text-rose-700 underline font-semibold ml-2.5">
+                            Batal Setuju
+                        </button>
+                    `;
+                } else {
+                    actionMarkup = `
+                        <button onclick="toggleApproval(${applicant.id})" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold py-1.5 px-3 rounded-lg text-xs transition duration-200 flex items-center gap-1">
+                            <i class="fa-solid fa-thumbs-up"></i> Setujui Berkas
+                        </button>
+                    `;
+                }
+
+                // Screening status indicators UI
+                let badgeClass = evalResult.isPassed 
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-100" 
+                    : "bg-rose-50 text-rose-700 border-rose-100";
+                
+                let badgeText = evalResult.isPassed ? "Lolos Kriteria" : "Gagal Kriteria";
+                let badgeIcon = evalResult.isPassed ? "fa-circle-check" : "fa-circle-xmark";
+
+                // Tooltip detail criteria failure representation
+                let criteriaDetail = "";
+                const crit = evalResult.criteria;
+                if (!evalResult.isPassed) {
+                    let reasons = [];
+                    if (!crit.ageMatch) reasons.push(`Usia ${applicant.age}th`);
+                    if (!crit.expMatch) reasons.push(`Exp ${applicant.experience}th`);
+                    if (!crit.eduMatch) reasons.push(`Pendidikan ${applicant.education}`);
+                    if (!crit.posMatch) reasons.push("Posisi berbeda");
+                    criteriaDetail = `<div class="text-[10px] text-rose-500 font-medium mt-0.5"><i class="fa-solid fa-circle-exclamation"></i> Gagal pada: ${reasons.join(', ')}</div>`;
+                } else {
+                    criteriaDetail = `<div class="text-[10px] text-emerald-600 font-medium mt-0.5"><i class="fa-solid fa-circle-check"></i> Semua Kriteria Sesuai</div>`;
+                }
+
+                tr.innerHTML = `
+                    <td class="py-4 px-6">
+                        <div class="font-bold text-slate-900">${applicant.name}</div>
+                        <div class="text-xs text-slate-400 font-medium flex items-center gap-1">
+                            <i class="fa-regular fa-envelope"></i> ${applicant.email}
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">
+                            <i class="fa-solid fa-location-dot"></i> Domisili: <strong>${applicant.domicile}</strong> | Usia: <strong>${applicant.age} tahun</strong>
+                        </div>
+                    </td>
+                    <td class="py-4 px-6">
+                        <div class="font-semibold text-slate-700">${applicant.position}</div>
+                        <div class="text-xs text-slate-400">Pendidikan: <span class="font-bold text-slate-600">${applicant.education}</span></div>
+                        <div class="text-xs text-slate-400">Pengalaman: <span class="font-bold text-slate-600">${applicant.experience} Tahun</span></div>
+                    </td>
+                    <td class="py-4 px-6">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border ${badgeClass}">
+                            <i class="fa-solid ${badgeIcon}"></i> ${badgeText}
+                        </span>
+                        ${criteriaDetail}
+                        <div class="text-[11px] text-indigo-500 mt-1">
+                            <a href="#" onclick="event.preventDefault(); viewCV('${applicant.cvName}')" class="hover:underline flex items-center gap-1 font-semibold">
+                                <i class="fa-regular fa-file-pdf"></i> Lihat CV (${applicant.cvName})
+                            </a>
+                        </div>
+                    </td>
+                    <td class="py-4 px-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                            ${actionMarkup}
+                        </div>
+                    </td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+
+            // Handle empty table layout
+            const emptyState = document.getElementById('table-empty-state');
+            if (applicants.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // Update stats badge and counter
+            document.getElementById('stat-total').innerText = totalCount;
+            document.getElementById('stat-passed').innerText = passedCount;
+            document.getElementById('stat-failed').innerText = failedCount;
+            document.getElementById('stat-approved').innerText = approvedCount;
+        }
+
+        // Action: Approve or reject Applicant manually
+        function toggleApproval(id) {
+            const applicant = applicants.find(app => app.id === id);
+            if (applicant) {
+                applicant.approved = !applicant.approved;
+                runScreening();
+                if (applicant.approved) {
+                    showToast(`Selesai! Berkas ${applicant.name} disetujui untuk diekspor.`, "success");
+                } else {
+                    showToast(`Batal menyetujui ${applicant.name}.`, "info");
+                }
+            }
+        }
+
+        // Utility: View CV PDF Alert Fallback (Edge Compliant Modal/Notification)
+        function viewCV(filename) {
+            showToast(`Simulasi: Membuka file manager CV PDF: ${filename} dalam tab baru.`, "info");
+        }
+
+        // Feature: Export Approved Candidates to Excel (CSV format that easily opens on Excel)
+        function exportToExcel() {
+            // Filter only approved candidates
+            const approvedApplicants = applicants.filter(app => app.approved === true);
+
+            if (approvedApplicants.length === 0) {
+                showToast("Ekspor gagal: Belum ada data pelamar yang disetujui HRD!", "error");
+                return;
+            }
+
+            // Generate CSV content
+            // Format headers correctly
+            let csvContent = "data:text/csv;charset=utf-8,\uFEFF"; // Add BOM for Excel UTF-8 support
+            csvContent += "ID Pelamar,Nama Lengkap,Email Pribadi,Usia (Tahun),Domisili,Pendidikan Terakhir,Posisi Dilamar,Pengalaman Kerja (Tahun),Status Screening,Nama Berkas CV\n";
+
+            approvedApplicants.forEach((app) => {
+                // Sanitize string data
+                const cleanName = app.name.replace(/"/g, '""');
+                const cleanEmail = app.email.replace(/"/g, '""');
+                const cleanDomisili = app.domicile.replace(/"/g, '""');
+                const cleanPosisi = app.position.replace(/"/g, '""');
+                const cleanCV = app.cvName.replace(/"/g, '""');
+
+                const rowData = [
+                    app.id,
+                    `"${cleanName}"`,
+                    `"${cleanEmail}"`,
+                    app.age,
+                    `"${cleanDomisili}"`,
+                    `"${app.education}"`,
+                    `"${cleanPosisi}"`,
+                    app.experience,
+                    "Disetujui HRD",
+                    `"${cleanCV}"`
+                ].join(",");
+
+                csvContent += rowData + "\n";
+            });
+
+            // Trigger browser download in Microsoft Edge or common browser
+            const encodedUri = encodeURI(csvContent);
+            const downloadLink = document.createElement("a");
+            downloadLink.setAttribute("href", encodedUri);
+            downloadLink.setAttribute("download", `Data_Karyawan_Disetujui_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(downloadLink);
+            
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+
+            showToast(`Berhasil mengekspor ${approvedApplicants.length} data pelamar ke file Excel (.csv)!`, "success");
+        }
+
+        // Initialize state on first load
+        window.onload = function() {
+            switchScreen('screen-login');
+        }
+    </script>
+</body>
+</html>
